@@ -1,0 +1,13 @@
+# Local testing, logs, and workspace documents
+/.tmp/
+*.log
+*.docx
+~$*
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Original artwork and prompt records are kept locally; the game uses JPGs.
+/assets-detective/*.png
+/assets-detective/art-prompts.md
