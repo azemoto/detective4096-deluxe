@@ -733,9 +733,21 @@
       row.append(sprite("",entry.culprit),text,node("strong","",entry.match+"/4一致"));list.append(row);
     });
   }
+  function canonicalGameUrl() {
+    const url=new URL(location.href);
+    if (["http:","https:"].includes(url.protocol))
+      url.pathname=url.pathname.replace(/\/(?:index|detective4096-deluxe)\.html$/i,"/");
+    return url;
+  }
+  function normalizeGameAddress() {
+    const url=canonicalGameUrl();
+    if(url.href!==location.href){
+      try{window.history.replaceState(window.history.state,"",url.href);}catch(_){/* The game still works without URL rewriting. */}
+    }
+  }
   function publicShareUrl() {
     // Never put a local file path or a loopback preview address in a public post.
-    const url=new URL(location.href);
+    const url=canonicalGameUrl();
     const host=url.hostname.toLowerCase();
     if (!["http:","https:"].includes(url.protocol) || host==="localhost" ||
         host.endsWith(".localhost") || /^127\./.test(host) ||
@@ -1111,5 +1123,6 @@
   $("btnCloseHelp").addEventListener("click",()=>{$("helpDialog").close();});
   $("helpDialog").addEventListener("click",e=>{if(e.target===$("helpDialog")) $("helpDialog").close();});
   createPreviews(); createReel();
+  normalizeGameAddress();
   document.querySelectorAll(".assistant-avatar").forEach(el=>setSprite(el,POOLS[3][7]));
 })();

@@ -6,14 +6,14 @@
 
 ## 起動方法
 
-`index.html` または `detective4096-deluxe.html` をブラウザで開いてください。サーバー、アカウント登録、外部ライブラリは不要です。
+`index.html` をブラウザで開いてください。サーバー、アカウント登録、外部ライブラリは不要です。以前の `detective4096-deluxe.html` も新しい入口に転送されます。
 
 GitHub Pagesで公開する場合は、リポジトリの **Settings → Pages** で `main` ブランチのルート (`/`) を公開元に設定します。
 
 ## ファイル構成
 
-- `index.html` — 公開サイトの入口
-- `detective4096-deluxe.html` — ゲーム本体
+- `index.html` — ゲーム本体と公開サイトの入口
+- `detective4096-deluxe.html` — 旧URLからの転送用ページ
 - `assets-detective/game.js` — 抽選、シナリオ、結果画像生成、共有
 - `assets-detective/game.css` — レトロ推理ポスター調のUI
 - `assets-detective/*.jpg` — ゲーム用イラストアトラス
